@@ -308,3 +308,27 @@ test('all pages keep the same two primary links and expose external links in the
     assert.ok(footer.includes('href="https://github.com/jh1nresh/jeezlabs"'),path);
   }
 });
+
+test('HTML routes include Google AdSense in head, Markdown excludes it, and ads.txt is served statically', async () => {
+  const adsenseSrc = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2997245545539223';
+  for (const path of ['/', '/about', '/updates', '/contact', '/privacy']) {
+    const { response, body } = await get(path, 'text/html');
+    assert.equal(response.status, 200, path);
+    const head = body.match(/<head[^>]*>(.*?)<\/head>/s)?.[1] ?? '';
+    assert.match(head, /<script\b[^>]*\bsrc="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-2997245545539223"[^>]*>/, path);
+    const tag = head.match(/<script\b[^>]*\bsrc="https:\/\/pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js\?client=ca-pub-2997245545539223"[^>]*>/)?.[0] ?? '';
+    assert.match(tag, /\basync\b/, path);
+    assert.match(tag, /\bcrossorigin="anonymous"/i, path);
+  }
+  for (const path of ['/', '/index.md', '/about.md', '/privacy.md']) {
+    const { response, body } = await get(path, 'text/markdown');
+    assert.equal(response.status, 200, path);
+    assert.ok(!body.includes(adsenseSrc), path);
+  }
+  for (const accept of ['*/*', 'text/markdown']) {
+    const { response, body } = await get('/ads.txt', accept);
+    assert.equal(response.status, 200, accept);
+    assert.ok(!response.headers.get('content-type')?.startsWith('text/markdown'), accept);
+    assert.equal(body.trim(), 'google.com, pub-2997245545539223, DIRECT, f08c47fec0942fa0');
+  }
+});
