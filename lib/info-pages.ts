@@ -1,4 +1,4 @@
-export const INFO_UPDATED = '2026-11-02';
+export const INFO_UPDATED = '2026-12-03';
 export const infoPages = {
   contact: {
     title: 'Contact JeezLabs',
@@ -27,9 +27,13 @@ export const infoPages = {
         'This notice covers the JeezLabs product directory at www.jeezlabs.io, including About, Contact, Updates and the illustrated Explore view. The products linked from this directory are separate websites or applications. Their account, payment, upload and privacy arrangements are described by those products; this notice does not cover their operation.',
       ], links: [] },
       { title: 'Browsing and local controls', paragraphs: [
-        'You can read this directory without creating an account. The directory has no sign-in, payment, contact form or file-upload feature. Its application code does not add advertising trackers or analytics scripts, and does not write application cookies or save filter selections in browser storage.',
+        'You can read this directory without creating an account. The directory has no sign-in, payment, contact form or file-upload feature. JeezLabs’ own application code does not write first-party application cookies or save filter selections in browser storage.',
         'The status filters, island camera and selected project are held in page memory. Reloading the page resets them. Images and other website files may be stored in your browser’s normal cache. Reading a page still sends a network request to the hosting provider.',
       ], links: [] },
+      { title: 'Advertising (Google AdSense)', paragraphs: [
+        'HTML pages on this directory load Google AdSense from pagead2.googlesyndication.com to display advertising. Google and its partners may use cookies or similar technologies to serve, personalize and measure ads based on visits to this or other websites under Google’s privacy and advertising terms.',
+        'Plain Markdown representations (such as /index.md, /about.md and /privacy.md) do not load Google AdSense or other third-party scripts.',
+      ], links: [['How Google uses information from sites that use its services', 'https://policies.google.com/technologies/ads']] },
       { title: 'Hosting and other websites', paragraphs: [
         'Vercel hosts this website. Delivering and protecting the site can involve processing request information such as an IP address, browser details, requested URL and request time. Hosting-provider processing is described in Vercel’s privacy notice. JeezLabs has not published a fixed retention period for infrastructure logs.',
         'Following a product, GitHub or X link sends you to another service, which receives your request and applies its own privacy practices. Review that service’s notice before sharing personal information or using its account features.',
