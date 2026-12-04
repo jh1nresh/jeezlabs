@@ -169,8 +169,8 @@ test('alternating Markdown and HTML cannot mix representations', async () => {
   }
 });
 
-test('approved index has eleven products and the requested status changes', async () => {
-  assert.equal(PRODUCTS.length, 11);
+test('approved index has sixteen products and the requested status changes', async () => {
+  assert.equal(PRODUCTS.length, 16);
   assert.ok(!PRODUCTS.some(p => ['pincher', 'jiagon', 'cloak'].includes(p.slug)));
   assert.equal(PRODUCTS.find(p => p.slug === 'maiat-protocol')?.s, 'shipped');
   const savvy = PRODUCTS.find(p => p.slug === 'wanderly');
@@ -180,12 +180,25 @@ test('approved index has eleven products and the requested status changes', asyn
   assert.equal(PRODUCTS.find(p => p.slug === 'agentshack')?.repo, 'https://github.com/jh1nresh/agentshack');
   assert.equal(PRODUCTS.find(p => p.slug === 'gimi')?.repo, 'https://github.com/jh1nresh/Gimi');
   assert.equal(PRODUCTS.find(p => p.slug === 'maiat-protocol')?.repo, undefined);
-  assert.equal(PRODUCTS.filter(p => p.s === 'live').length, 3);
+  for (const [slug, href, repo] of [
+    ['potstickers', 'https://potstickers.jeezlabs.io', 'https://github.com/jh1nresh/potstickers'],
+    ['r8', 'https://r8.jeezlabs.io', 'https://github.com/jh1nresh/r8-oss'],
+    ['guyde', 'https://guyde.jeezlabs.io', 'https://github.com/jh1nresh/guyde'],
+    ['shair', 'https://shair.jeezlabs.io', 'https://github.com/jh1nresh/shair'],
+    ['cosign', 'https://cosign.jeezlabs.io', 'https://github.com/jh1nresh/cosign'],
+  ]) {
+    const item = PRODUCTS.find(p => p.slug === slug);
+    assert.equal(item?.s, 'live', slug);
+    assert.equal(item?.href, href, slug);
+    assert.equal(item?.repo, repo, slug);
+    assert.equal(item?.icon, `/icons/${slug}.svg`, slug);
+  }
+  assert.equal(PRODUCTS.filter(p => p.s === 'live').length, 8);
   assert.equal(PRODUCTS.filter(p => p.s === 'shipped').length, 4);
   assert.equal(PRODUCTS.filter(p => p.s === 'building').length, 2);
   assert.equal(PRODUCTS.filter(p => p.s === 'preview').length, 2);
   const { body } = await get('/', 'text/html');
-  assert.equal([...body.matchAll(/<li class="product"/g)].length, 11);
+  assert.equal([...body.matchAll(/<li class="product"/g)].length, 16);
   assert.match(body, /aria-label="Filter projects by status"/);
   assert.match(body, /href="\/explore.html"/);
 });

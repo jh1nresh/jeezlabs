@@ -2,6 +2,7 @@
 
 import SiteHeader from "./SiteHeader";
 import { SITE_X } from "../lib/site";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { PRODUCTS, type ProductStatus } from "./products";
@@ -38,7 +39,7 @@ export default function ProductIndex() {
         <div className="column-head" aria-hidden="true"><span>NO.</span><span>PROJECT</span><span>WHAT IT DOES</span><span>STATUS</span><span>BUILT BY</span><span>EXPLORE</span></div>
         <ol className="products" aria-label="JeezLabs product drops">{PRODUCTS.map((p, i) => <li className="product" data-status={p.s[0].toUpperCase() + p.s.slice(1)} key={p.slug} hidden={filter !== "all" && p.s !== filter} style={{ "--status": STATUS_COLORS[p.s] } as React.CSSProperties}>
           <span className="project-index" aria-hidden="true"><span>#</span>{pad(i + 1)}</span>
-          <div className="project-name"><h2><OutLink href={(p.href ?? p.repo)!} label={`Open ${p.t}`}>{p.t}</OutLink></h2>{p.hackathon && <span className="winner">Hackathon winner</span>}</div>
+          <div className="project-name"><h2><OutLink href={(p.href ?? p.repo)!} label={`Open ${p.t}`}>{p.t}</OutLink></h2>{p.icon && <Image className="project-icon" src={p.icon} alt="" aria-hidden="true" width={24} height={24} unoptimized />}{p.hackathon && <span className="winner">Hackathon winner</span>}</div>
           <p className="project-description">{p.k}</p>
           <div className="mobile-meta"><span className="project-status">{p.s[0].toUpperCase() + p.s.slice(1)}</span><Maker name={p.builtBy ?? "jhinresh + ezven"} /></div>
           <div className="project-links">{p.href && <OutLink href={p.href} label={`${p.t} website`}>WEB ↗</OutLink>}{p.repo && <OutLink href={p.repo} label={`${p.t} on GitHub`}>GH ↗</OutLink>}</div>

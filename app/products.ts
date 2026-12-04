@@ -11,6 +11,7 @@ export interface Product {
   builtBy?: string;
   href?: string;
   repo?: string;
+  icon?: string;
   previewImage?: string;
   hackathon?: string; // e.g. "hackathon winner"
   preview: {
@@ -242,6 +243,111 @@ export const PRODUCTS: Product[] = [
         "Preview"
       ]
     }
+  },
+  {
+    slug: "potstickers",
+    t: "POTSTICKERS",
+    k: "Open-source Stripe cancel flows & dunning",
+    y: "2026",
+    s: "live",
+    art: "art-1",
+    desc: "Open-source Churnkey alternative: drop-in Stripe cancel flows, retention offers & dunning recovery.",
+    builtBy: "JeezLabs",
+    href: "https://potstickers.jeezlabs.io",
+    repo: "https://github.com/jh1nresh/potstickers",
+    icon: "/icons/potstickers.svg",
+    preview: {
+      lead: "Open-source Churnkey alternative: drop-in Stripe cancel flows, retention offers & dunning recovery.",
+      notes: [
+        "Drop-in Stripe cancel flows and pause offers",
+        "Automated dunning recovery for failed payments",
+        "Self-hostable open-source retention engine",
+      ],
+    },
+  },
+  {
+    slug: "r8",
+    t: "r8",
+    k: "Open-source testimonials & Walls of Love",
+    y: "2026",
+    s: "live",
+    art: "art-2",
+    desc: "Open-source Senja & Testimonial.to alternative: collect customer testimonials & embed Walls of Love.",
+    builtBy: "JeezLabs",
+    href: "https://r8.jeezlabs.io",
+    repo: "https://github.com/jh1nresh/r8-oss",
+    icon: "/icons/r8.svg",
+    preview: {
+      lead: "Open-source Senja & Testimonial.to alternative: collect customer testimonials & embed Walls of Love.",
+      notes: [
+        "Frictionless text and video testimonial collection",
+        "Embeddable Walls of Love and badge widgets",
+        "Self-hostable open-source social proof studio",
+      ],
+    },
+  },
+  {
+    slug: "guyde",
+    t: "GUYDE",
+    k: "Open-source interactive product demos",
+    y: "2026",
+    s: "live",
+    art: "art-5",
+    desc: "Open-source Supademo & Arcade alternative: interactive clickable product demos with Chrome capture.",
+    builtBy: "JeezLabs",
+    href: "https://guyde.jeezlabs.io",
+    repo: "https://github.com/jh1nresh/guyde",
+    icon: "/icons/guyde.svg",
+    preview: {
+      lead: "Open-source Supademo & Arcade alternative: interactive clickable product demos with Chrome capture.",
+      notes: [
+        "Clickable multi-step product walkthroughs",
+        "Chrome extension capture with hotspots and callouts",
+        "Shareable links and responsive iframe embeds",
+      ],
+    },
+  },
+  {
+    slug: "shair",
+    t: "SHAIR",
+    k: "Open-source Stripe affiliate tracking",
+    y: "2026",
+    s: "live",
+    art: "art-6",
+    desc: "Open-source Rewardful & Tolt alternative: Stripe-native SaaS affiliate & referral tracking.",
+    builtBy: "JeezLabs",
+    href: "https://shair.jeezlabs.io",
+    repo: "https://github.com/jh1nresh/shair",
+    icon: "/icons/shair.svg",
+    preview: {
+      lead: "Open-source Rewardful & Tolt alternative: Stripe-native SaaS affiliate & referral tracking.",
+      notes: [
+        "Stripe-native referral attribution and recurring commissions",
+        "Partner portals, coupon codes, and payout ledgers",
+        "Self-hostable open-source affiliate program engine",
+      ],
+    },
+  },
+  {
+    slug: "cosign",
+    t: "COSIGN",
+    k: "Open-source web proposals & e-signatures",
+    y: "2026",
+    s: "live",
+    art: "art-8",
+    desc: "Open-source Qwilr & PandaDoc alternative: interactive web proposals, e-signatures & Stripe deposits.",
+    builtBy: "JeezLabs",
+    href: "https://cosign.jeezlabs.io",
+    repo: "https://github.com/jh1nresh/cosign",
+    icon: "/icons/cosign.svg",
+    preview: {
+      lead: "Open-source Qwilr & PandaDoc alternative: interactive web proposals, e-signatures & Stripe deposits.",
+      notes: [
+        "Interactive web proposals with live pricing tables",
+        "Built-in e-signatures with audit trails",
+        "Instant Stripe deposit collection upon signing",
+      ],
+    },
   }
 ];
 

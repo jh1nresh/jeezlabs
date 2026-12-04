@@ -19,12 +19,12 @@ test('Anatomy and Colorfigures stay registered throughout orbit and tilt',()=>{
   }
  }
 });
-test('all eleven buildings have finite, distinct geometry at every exposed camera quadrant',()=>{
- assert.equal(run('isInfo.length'),11);
+test('all sixteen buildings have finite, distinct geometry at every exposed camera quadrant',()=>{
+ assert.equal(run('isInfo.length'),16);
  for(const angle of [0,.25,Math.PI/2,Math.PI,Math.PI*1.5,Math.PI*2])for(const elev of [20,42,78]){
   run(`IS_ORBIT=${angle};IS_ELEV=${elev}*Math.PI/180;VIEW=0;`);
   const shapes=run('isInfo.map((_,i)=>isBuilding(i,0,0,18))');
-  assert.equal(new Set(shapes).size,11);
+  assert.equal(new Set(shapes).size,16);
   for(const svg of shapes){assert.doesNotMatch(svg,/NaN|Infinity|undefined/);assert.match(svg,/data-architecture=/);assert.match(svg,/<path/);}
  }
 });

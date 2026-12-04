@@ -174,6 +174,48 @@ function isBuilding(i,x,y,z){ // eslint-disable-line @typescript-eslint/no-unuse
   B(56,31,0,8,23,3,roof);for(let k=0;k<4;k++)B(56+k*2,32,3,1.2,21,17+k*2,cream);
   break;
  }
+ case 'vault':{
+  const hall=B(2,4,0,60,42,28,color,3);windows(hall,2,4,0,60,42,28);
+  B(0,2,28,64,46,4,roof,2);
+  // Brass retention clasp spanning the roof terrace.
+  B(32,14,32,26,22,12,'#c89f56',2);B(36,18,44,18,14,3,cream,1);
+  B(10,16,32,16,18,6,cream,1);
+  break;
+ }
+ case 'wall':{
+  B(0,2,0,64,46,3,cream,1);
+  const pavilion=B(4,5,3,56,22,34,color,1);
+  for(const sign of [-1,1])for(let k=0;k<3;k++)panel(pavilion,'y',sign>0?27.2:4.8,8+k*17,8,13,18,cream,sign);
+  B(2,3,37,60,26,4,roof,1);B(14,8,41,36,16,5,glass,1);
+  for(let k=0;k<3;k++){B(7+k*18,32,3,13,12,11,'#6f8fb3',1);B(9+k*18,34,14,9,8,2,cream,1);}
+  break;
+ }
+ case 'cinema':{
+  B(0,0,0,64,48,4,dark,2);
+  const hall=B(4,4,4,42,40,34,color,1);
+  for(const sign of [-1,1])panel(hall,'y',sign>0?44.2:3.8,10,11,30,18,glass,sign);
+  B(2,2,38,46,44,4,roof,1);
+  const booth=B(48,10,4,14,28,22,cream,1);windows(booth,48,10,4,14,28,22);
+  B(46,8,26,18,32,3,roof,1);B(18,16,42,14,16,6,'#5db4d9',2);
+  break;
+ }
+ case 'exchange':{
+  const left=B(1,4,0,22,42,30,color,1);windows(left,1,4,0,22,42,30);B(-1,2,30,26,46,3,roof,1);
+  const right=B(41,4,0,22,42,30,'#7b94b8',1);windows(right,41,4,0,22,42,30);B(39,2,30,26,46,3,roof,1);
+  // Elevated referral skybridge linking the twin wings.
+  const bridge=B(21,15,15,22,20,12,cream,1);
+  for(const sign of [-1,1])panel(bridge,'y',sign>0?35.2:14.8,24,18,16,6,glass,sign);
+  B(20,14,27,24,22,3,roof,1);
+  break;
+ }
+ case 'chambers':{
+  B(0,0,0,64,48,3,cream,2);
+  const body=B(8,6,3,48,36,30,color,2);windows(body,8,6,3,48,36,30);
+  for(const a of [3,57])for(const b of [6,22,38])B(a,b,3,4,4,30,cream);
+  B(1,3,33,62,42,4,roof,2);
+  B(14,12,37,36,24,8,cream,2);B(26,18,45,12,12,7,'#c9a66b',3);
+  break;
+ }
  }
  return `<g data-architecture="${isInfo[i][4]}">${base}${byDepth(parts)}</g>`;
 }

@@ -10,10 +10,15 @@ const isInfo=[
  ['Dispatch house','Distributed print-production network','OUTPUT connects print jobs with print shops through a distributed production network. Sandbox preview.',['Jobs','Print shops','Network'],'dispatch'],
  ['Signal tower','Agent trust layer','MAIAT PROTOCOL is a trust oracle for AI agents, tokens, attestations and agentic commerce.',['Agents','Trust layer'],'tower'],
  ['Place archive','Private place memory for iOS','savvy saves places from shared links. Uncertain places stay in Review; confirmed places become private map memories.',['Shared links','Review','Map'],'archive'],
- ['Layout workshop','Nesting for print shops','EZNest arranges pieces on material for print shops. Preview.',['Nesting','Layouts','Print shops'],'workshop']
+ ['Layout workshop','Nesting for print shops','EZNest arranges pieces on material for print shops. Preview.',['Nesting','Layouts','Print shops'],'workshop'],
+ ['Retention vault','Stripe cancel flows & dunning','POTSTICKERS is an open-source Churnkey alternative with drop-in Stripe cancel flows, retention offers, and dunning recovery.',['Stripe','Retention','Open source'],'vault'],
+ ['Wall pavilion','Testimonials & Walls of Love','r8 is an open-source Senja and Testimonial.to alternative for collecting customer testimonials and embedding Walls of Love.',['Testimonials','Widgets','Open source'],'wall'],
+ ['Demo stage','Interactive product demos','GUYDE is an open-source Supademo and Arcade alternative for clickable product demos with Chrome capture.',['Product demos','Chrome','Open source'],'cinema'],
+ ['Partner exchange','Stripe SaaS affiliate tracking','SHAIR is an open-source Rewardful and Tolt alternative for Stripe-native SaaS affiliate and referral tracking.',['Affiliates','Stripe','Open source'],'exchange'],
+ ['Signing chambers','Web proposals & e-signatures','COSIGN is an open-source Qwilr and PandaDoc alternative for interactive web proposals, e-signatures, and Stripe deposits.',['Proposals','E-sign','Open source'],'chambers']
 ];
-const isPositions=[[75, 55], [195, 55], [435, 70], [65, 165], [185, 165], [305, 165], [425, 180], [90, 285], [210, 285], [330, 285], [450, 290]];
-const isColors=['#b7c69b', '#d6ae88', '#b1c7a0', '#c1b5cc', '#d29f91', '#d7c8a7', '#a8b9a4', '#e2d27a', '#a4b8c7', '#becd9b', '#c3a5a0']; // eslint-disable-line @typescript-eslint/no-unused-vars -- shared drawing globals
+const isPositions=[[75, 45], [190, 45], [305, 45], [420, 62], [60, 135], [175, 135], [290, 135], [405, 145], [70, 225], [185, 225], [300, 225], [415, 230], [115, 310], [215, 320], [320, 318], [420, 300]];
+const isColors=['#b7c69b', '#d6ae88', '#b1c7a0', '#c1b5cc', '#d29f91', '#d7c8a7', '#a8b9a4', '#e2d27a', '#a4b8c7', '#becd9b', '#c3a5a0', '#cf8d74', '#b5c4d6', '#8ea8bd', '#a9b7cf', '#c9b896']; // eslint-disable-line @typescript-eslint/no-unused-vars -- shared drawing globals
 let isSelected=7,isView='island',isAngle=0,isElev=IS_BASE_ELEV,isZoom=1,isPan=[0,0];
 const isEscape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const isMat={ground:{l:'#82917a',m:'#5a6b5a',d:'#3b4b42'},stone:{l:'#bbc2aa',m:'#8a9782',d:'#62755f'},roof:{l:'#537077',m:'#3d5961',d:'#2b454e'},window:{l:'#e8d997',m:'#c4b573',d:'#a3945d'}}; // eslint-disable-line @typescript-eslint/no-unused-vars -- shared drawing globals
