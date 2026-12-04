@@ -262,3 +262,5 @@
 .root :global(.project-name h2){font-family:inherit}
 
 .root :global(footer .footer-links){flex-wrap:wrap}
+.root :global(.project-icon){width:24px;height:24px;border-radius:5px;flex-shrink:0;display:block}
+@media(max-width:700px){.root :global(.project-icon){width:20px;height:20px}}
