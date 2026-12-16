@@ -73,7 +73,7 @@ test('Markdown contains every product, status, builder, and outgoing link from t
     assert.ok(body.includes(`### ${product.t}`));
     assert.ok(body.includes(product.desc));
     assert.ok(body.includes(`- Status: ${product.s}`));
-    for (const url of [product.href, product.repo].filter(Boolean)) assert.ok(body.includes(`](${url})`));
+    for (const url of [product.href, product.appStore, product.repo].filter(Boolean)) assert.ok(body.includes(`](${url})`));
   }
 });
 test('home HTML exposes brand metadata and parseable Organization JSON-LD without changing product links', async () => {
@@ -82,7 +82,8 @@ test('home HTML exposes brand metadata and parseable Organization JSON-LD withou
   assert.match(body, /<h1[^>]*>JeezLabs product lab/);
   assert.match(body, /rel="canonical" href="https:\/\/www.jeezlabs.io\/?"/);
   assert.match(body, /type="text\/markdown" href="https:\/\/www.jeezlabs.io\/index.md"/);
-  const json = JSON.parse(body.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)?.[1] ?? 'null');
+  const scripts = [...body.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(m => JSON.parse(m[1]));
+  const json = scripts[0];
   assert.equal(json?.['@context'], 'https://schema.org');
   assert.equal(json?.['@type'], 'Organization');
   assert.equal(json?.name, 'JeezLabs');
@@ -90,7 +91,12 @@ test('home HTML exposes brand metadata and parseable Organization JSON-LD withou
   assert.deepEqual(json.contactPoint, { '@type': 'ContactPoint', contactType: 'General inquiries', url: 'https://www.jeezlabs.io/contact' });
   assert.ok(!('email' in json) && !('address' in json), 'Unprovided business details must stay absent');
   assert.ok(json.description.length > 20); assert.deepEqual(json.sameAs, ['https://github.com/jh1nresh/jeezlabs', SITE_X]);
-  for (const p of PRODUCTS) for (const url of [p.href, p.repo].filter(Boolean)) assert.ok(body.includes(`href="${url}"`));
+  const savvyApp = scripts.find(s => s?.['@type'] === 'SoftwareApplication' && s?.name === 'Savvy');
+  assert.equal(savvyApp?.['@id'], 'https://savvy.jeezlabs.io/#app');
+  assert.equal(savvyApp?.url, 'https://savvy.jeezlabs.io');
+  assert.equal(savvyApp?.downloadUrl, 'https://apps.apple.com/app/savvy-turn-links-into-pins/id6769216556');
+  assert.equal(savvyApp?.publisher?.['@id'], 'https://www.jeezlabs.io/#organization');
+  for (const p of PRODUCTS) for (const url of [p.href, p.appStore, p.repo].filter(Boolean)) assert.ok(body.includes(`href="${url}"`));
 });
 test('About keeps HTML and gains Markdown with its own canonical', async () => {
   const md = await get('/about', 'text/markdown');
@@ -174,8 +180,10 @@ test('approved index has sixteen products and the requested status changes', asy
   assert.ok(!PRODUCTS.some(p => ['pincher', 'jiagon', 'cloak'].includes(p.slug)));
   assert.equal(PRODUCTS.find(p => p.slug === 'maiat-protocol')?.s, 'shipped');
   const savvy = PRODUCTS.find(p => p.slug === 'wanderly');
-  assert.equal(savvy?.t, 'savvy');
-  assert.equal(savvy?.href, 'https://savvy.jeezlabs.io/');
+  assert.equal(savvy?.t, 'Savvy');
+  assert.equal(savvy?.s, 'live');
+  assert.equal(savvy?.href, 'https://savvy.jeezlabs.io');
+  assert.equal(savvy?.appStore, 'https://apps.apple.com/app/savvy-turn-links-into-pins/id6769216556');
   assert.equal(savvy?.repo, 'https://github.com/jh1nresh/SAV-E');
   assert.equal(PRODUCTS.find(p => p.slug === 'agentshack')?.repo, 'https://github.com/jh1nresh/agentshack');
   assert.equal(PRODUCTS.find(p => p.slug === 'gimi')?.repo, 'https://github.com/jh1nresh/Gimi');
@@ -193,9 +201,9 @@ test('approved index has sixteen products and the requested status changes', asy
     assert.equal(item?.repo, repo, slug);
     assert.equal(item?.icon, `/icons/${slug}.svg`, slug);
   }
-  assert.equal(PRODUCTS.filter(p => p.s === 'live').length, 8);
+  assert.equal(PRODUCTS.filter(p => p.s === 'live').length, 9);
   assert.equal(PRODUCTS.filter(p => p.s === 'shipped').length, 4);
-  assert.equal(PRODUCTS.filter(p => p.s === 'building').length, 2);
+  assert.equal(PRODUCTS.filter(p => p.s === 'building').length, 1);
   assert.equal(PRODUCTS.filter(p => p.s === 'preview').length, 2);
   const { body } = await get('/', 'text/html');
   assert.equal([...body.matchAll(/<li class="product"/g)].length, 16);
@@ -208,7 +216,7 @@ test('Explore is portable HTML and uses the same products as the index and Markd
   assert.equal(response.status, 200);
   assert.ok(response.headers.get('content-type').startsWith('text/html'));
   const rows = JSON.parse(body.match(/const projects=(\[.*?\]);/s)?.[1] ?? 'null');
-  assert.deepEqual(rows.map(p => [p[0], p[2].toLowerCase(), p[4], p[5]]), PRODUCTS.map(p => [p.t, p.s, p.href ?? null, p.repo ?? null]));
+  assert.deepEqual(rows.map(p => [p[0], p[2].toLowerCase(), p[4], p[5], p[8]]), PRODUCTS.map(p => [p.t, p.s, p.href ?? null, p.repo ?? null, p.appStore ?? null]));
   assert.match(body, /MIT License/);
   assert.doesNotMatch(body, /<script\s+src=/);
   assert.match(body, /function isEnter\(/);

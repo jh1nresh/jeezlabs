@@ -10,6 +10,7 @@ export interface Product {
   desc: string;
   builtBy?: string;
   href?: string;
+  appStore?: string;
   repo?: string;
   icon?: string;
   previewImage?: string;
@@ -212,19 +213,24 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "wanderly",
-    t: "savvy",
-    k: "iOS travel app",
+    t: "Savvy",
+    k: "iOS & web food/travel atlas — Reels, TikTok, Threads & XHS to map pins",
     y: "2026",
-    s: "building",
+    s: "live",
     art: "art-4",
-    desc: "Private place-memory app for iOS. Save places from shared links; review uncertain matches before adding them to a private map.",
+    desc: "iOS app & web food/travel atlas that turns saved Instagram Reels, TikTok, Threads & Xiaohongshu links into map pins with ad-free creator consensus across Taipei, Shanghai & global cities.",
     builtBy: "jhinresh",
-    href: "https://savvy.jeezlabs.io/",
+    href: "https://savvy.jeezlabs.io",
+    appStore: "https://apps.apple.com/app/savvy-turn-links-into-pins/id6769216556",
     repo: "https://github.com/jh1nresh/SAV-E",
     previewImage: "/previews/wanderly.png",
     preview: {
-      lead: "savvy saves places from shared links, with Review for uncertain matches and a private map for confirmed places.",
-      notes: ["Shared links", "Review before saving", "Private place memory"],
+      lead: "Savvy turns saved Instagram Reels, TikTok, Threads & Xiaohongshu links into confirmed map pins with ad-free creator consensus across Taipei, Shanghai & global cities.",
+      notes: [
+        "Shared social links -> Clue -> Review Candidate -> Map Stamp",
+        "Ad-free multi-creator food map & no-login web Trip Planner",
+        "iOS app on the Apple App Store & public web atlas",
+      ],
     },
   },
   {
