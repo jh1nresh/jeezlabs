@@ -30,7 +30,7 @@
 .root :global(.filters button[aria-pressed=true]:after){content:"";position:absolute;height:2px;background:var(--acid);bottom:-1px;left:0;right:0}
 .root :global(.filters button:hover){color:var(--fg)}
 .root :global(.result-count){font-size:9px;color:var(--muted);letter-spacing:.5px;padding-bottom:17px;white-space:nowrap}
-.root :global(.column-head),.root :global(.product){display:grid;grid-template-columns:46px minmax(260px,1.8fr) minmax(155px,1fr) 100px 75px 110px;column-gap:22px;align-items:center}
+.root :global(.column-head),.root :global(.product){display:grid;grid-template-columns:46px minmax(260px,1.8fr) minmax(155px,1fr) 100px 75px 145px;column-gap:22px;align-items:center}
 .root :global(.column-head){padding:13px 0 10px;font-size:8px;letter-spacing:.8px;color:var(--muted)}
 .root :global(.column-head span:last-child){text-align:right}
 .root :global(.products){list-style:none;padding:0;margin:0}
@@ -80,7 +80,7 @@
 .root :global(.product){min-height:56px}
 }
 @media(max-width:1180px){.root :global(.page){width:calc(100% - 48px)}
-.root :global(.column-head),.root :global(.product){grid-template-columns:34px minmax(220px,1.7fr) minmax(135px,1fr) 86px 58px 83px;gap:14px}
+.root :global(.column-head),.root :global(.product){grid-template-columns:34px minmax(220px,1.7fr) minmax(135px,1fr) 86px 58px 120px;gap:14px}
 .root :global(.project-name){gap:10px}
 .root :global(.project-name h2){font-size:29px}
 .root :global(.winner){font-size:6px;max-width:54px;gap:4px}
@@ -97,7 +97,7 @@
 }
 @media(max-width:980px){.root :global(.column-head){display:none}
 .root :global(.products){margin-top:9px}
-.root :global(.product){grid-template-columns:32px minmax(240px,1fr) 85px 58px 83px;grid-template-rows:auto auto;row-gap:5px;padding:15px 0}
+.root :global(.product){grid-template-columns:32px minmax(240px,1fr) 85px 58px 120px;grid-template-rows:auto auto;row-gap:5px;padding:15px 0}
 .root :global(.project-index){grid-column:1;grid-row:1/3}
 .root :global(.project-name){grid-column:2;grid-row:1}
 .root :global(.project-description){grid-column:2;grid-row:2;max-width:none;font-size:9px}

@@ -9,7 +9,7 @@ const isInfo=[
  ['Agent market','AI agent marketplace','AGENTSHACK lets people hire, subscribe to and fork AI agents with verifiable work history.',['Agents','Marketplace'],'market'],
  ['Dispatch house','Distributed print-production network','OUTPUT connects print jobs with print shops through a distributed production network. Sandbox preview.',['Jobs','Print shops','Network'],'dispatch'],
  ['Signal tower','Agent trust layer','MAIAT PROTOCOL is a trust oracle for AI agents, tokens, attestations and agentic commerce.',['Agents','Trust layer'],'tower'],
- ['Place archive','Private place memory for iOS','savvy saves places from shared links. Uncertain places stay in Review; confirmed places become private map memories.',['Shared links','Review','Map'],'archive'],
+ ['Place archive','iOS app & web food/travel atlas','Savvy turns saved Instagram Reels, TikTok, Threads & Xiaohongshu links into map pins with ad-free creator consensus across Taipei, Shanghai & global cities.',['iOS + Web','Reels to Pins','Food Atlas'],'archive'],
  ['Layout workshop','Nesting for print shops','EZNest arranges pieces on material for print shops. Preview.',['Nesting','Layouts','Print shops'],'workshop'],
  ['Retention vault','Stripe cancel flows & dunning','POTSTICKERS is an open-source Churnkey alternative with drop-in Stripe cancel flows, retention offers, and dunning recovery.',['Stripe','Retention','Open source'],'vault'],
  ['Wall pavilion','Testimonials & Walls of Love','r8 is an open-source Senja and Testimonial.to alternative for collecting customer testimonials and embedding Walls of Love.',['Testimonials','Widgets','Open source'],'wall'],
@@ -65,7 +65,7 @@ function isSelect(i,{focusPanel=false}={}){
  isText('#detail-number',String(i+1).padStart(2,'0')+' / '+projects.length);isText('#detail-name',p[0]);isText('#detail-type',info[1]);isText('#detail-description',info[2]);isText('#detail-building',info[0]);isText('#detail-status',p[2]);isText('#detail-maker',p[3]);
  document.querySelector('#portrait-art').innerHTML=isPortrait(i);document.querySelector('#portrait').setAttribute('aria-label',p[0]+' — '+info[0]+', a building used as a project navigation metaphor');
  const tags=document.querySelector('#detail-tags');tags.replaceChildren();info[3].forEach(t=>{const tag=document.createElement('span');tag.textContent=t;tags.append(tag);});
- const links=document.querySelector('#detail-links');links.replaceChildren();for(const [label,url] of [['Visit project ↗',p[4]],['GitHub ↗',p[5]]])if(url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}
+ const links=document.querySelector('#detail-links');links.replaceChildren();for(const [label,url] of [['Visit project ↗',p[4]],['App Store ↗',p[8]],['GitHub ↗',p[5]]])if(url){const a=document.createElement('a');a.textContent=label;a.href=url;a.target='_blank';a.rel='noopener noreferrer';links.append(a);}
  document.querySelector('#project-select').value=String(i);isText('#selection-status',p[0]+' selected. '+info[1]+'.');
  if(focusPanel&&matchMedia('(max-width: 1000px)').matches){document.querySelector('#project-detail').scrollIntoView({block:'start',behavior:'auto'});document.querySelector('#detail-name').focus({preventScroll:true});}
 }
